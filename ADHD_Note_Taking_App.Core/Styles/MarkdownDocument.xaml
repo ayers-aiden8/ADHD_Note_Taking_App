@@ -1,0 +1,230 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Markdown preview style for MdXaml (2.0.0-pre202603081301).
+        MdXaml builds a FlowDocument and puts a Tag on each element (Heading1, CodeBlock, Blockquote...).
+        This style targets those Tags, so this file only needs plain WPF types: Core does NOT need the MdXaml package.
+
+        Usage: <mdxaml:MarkdownScrollViewer MarkdownStyle="{StaticResource NotesMarkdownStyle}" ... />
+    -->
+
+    <!-- ===== Palette: change these to retheme everything ===== -->
+    <SolidColorBrush x:Key="MdText"            Color="#2B2D33"/>
+    <SolidColorBrush x:Key="MdTextMuted"       Color="#646B76"/>
+    <SolidColorBrush x:Key="MdH1"              Color="#3B5BDB"/>   <!-- indigo -->
+    <SolidColorBrush x:Key="MdH2"              Color="#0F7B6C"/>   <!-- teal -->
+    <SolidColorBrush x:Key="MdH3"              Color="#B4580B"/>   <!-- amber -->
+    <SolidColorBrush x:Key="MdH4"              Color="#7A4FB0"/>   <!-- purple -->
+    <SolidColorBrush x:Key="MdLink"            Color="#3B5BDB"/>
+    <SolidColorBrush x:Key="MdHighlight"       Color="#FFF1B8"/>   <!-- highlighter behind **bold** -->
+    <SolidColorBrush x:Key="MdQuoteBackground" Color="#EEF2FA"/>
+    <SolidColorBrush x:Key="MdQuoteBar"        Color="#9DB0E8"/>
+    <SolidColorBrush x:Key="MdNoteBackground"  Color="#FFF8E1"/>
+    <SolidColorBrush x:Key="MdNoteBar"         Color="#F2C94C"/>
+    <SolidColorBrush x:Key="MdCodeBackground"  Color="#1F2430"/>
+    <SolidColorBrush x:Key="MdCodeText"        Color="#E6E9EF"/>
+    <SolidColorBrush x:Key="MdCodeBar"         Color="#3B5BDB"/>
+    <SolidColorBrush x:Key="MdCodeSpanBack"    Color="#E4E8F0"/>
+    <SolidColorBrush x:Key="MdCodeSpanText"    Color="#A12C5B"/>
+    <SolidColorBrush x:Key="MdTableBorder"     Color="#C9D1DE"/>
+    <SolidColorBrush x:Key="MdTableHeader"     Color="#DFE6F5"/>
+    <SolidColorBrush x:Key="MdTableEvenRow"    Color="#F4F6FA"/>
+    <SolidColorBrush x:Key="MdRule"            Color="#C9D1DE"/>
+
+    <FontFamily x:Key="MdBodyFont">Atkinson Hyperlegible, Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="MdCodeFont">Cascadia Mono, Consolas, Courier New</FontFamily>
+
+    <!-- ===== The FlowDocument style ===== -->
+    <Style x:Key="NotesMarkdownStyle" TargetType="FlowDocument">
+        <Setter Property="FontFamily" Value="{StaticResource MdBodyFont}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="LineHeight" Value="24"/>          <!-- ~1.6x: easier to keep your place -->
+        <Setter Property="Foreground" Value="{StaticResource MdText}"/>
+        <Setter Property="TextAlignment" Value="Left"/>      <!-- never justified: even word spacing -->
+        <Setter Property="IsHyphenationEnabled" Value="False"/>
+        <Setter Property="PagePadding" Value="6,4"/>
+
+        <Style.Resources>
+
+            <!-- Paragraphs, headings, code blocks, notes -->
+            <Style TargetType="Paragraph">
+                <Setter Property="Margin" Value="0,0,0,10"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="Heading1">
+                        <Setter Property="FontSize" Value="28"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdH1}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource MdH1}"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                        <Setter Property="Padding" Value="0,0,0,4"/>
+                        <Setter Property="Margin" Value="0,12,0,14"/>
+                    </Trigger>
+                    <Trigger Property="Tag" Value="Heading2">
+                        <Setter Property="FontSize" Value="22"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdH2}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource MdH2}"/>
+                        <Setter Property="BorderThickness" Value="4,0,0,0"/>
+                        <Setter Property="Padding" Value="10,0,0,0"/>
+                        <Setter Property="Margin" Value="0,18,0,10"/>
+                    </Trigger>
+                    <Trigger Property="Tag" Value="Heading3">
+                        <Setter Property="FontSize" Value="18"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdH3}"/>
+                        <Setter Property="Margin" Value="0,14,0,6"/>
+                    </Trigger>
+                    <Trigger Property="Tag" Value="Heading4">
+                        <Setter Property="FontSize" Value="16"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdH4}"/>
+                        <Setter Property="Margin" Value="0,12,0,4"/>
+                    </Trigger>
+                    <Trigger Property="Tag" Value="Heading5">
+                        <Setter Property="FontSize" Value="15"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdTextMuted}"/>
+                        <Setter Property="Margin" Value="0,10,0,4"/>
+                    </Trigger>
+                    <Trigger Property="Tag" Value="Heading6">
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdTextMuted}"/>
+                        <Setter Property="Margin" Value="0,10,0,4"/>
+                    </Trigger>
+
+                    <!-- ``` fenced / indented code -->
+                    <Trigger Property="Tag" Value="CodeBlock">
+                        <Setter Property="FontFamily" Value="{StaticResource MdCodeFont}"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="LineHeight" Value="19"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdCodeText}"/>
+                        <Setter Property="Background" Value="{StaticResource MdCodeBackground}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource MdCodeBar}"/>
+                        <Setter Property="BorderThickness" Value="4,0,0,0"/>
+                        <Setter Property="Padding" Value="12,10"/>
+                        <Setter Property="Margin" Value="0,4,0,14"/>
+                    </Trigger>
+
+                    <!-- MdXaml "note" block: <! ... !> -->
+                    <Trigger Property="Tag" Value="Note">
+                        <Setter Property="Background" Value="{StaticResource MdNoteBackground}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource MdNoteBar}"/>
+                        <Setter Property="BorderThickness" Value="4,0,0,0"/>
+                        <Setter Property="Padding" Value="12,8"/>
+                        <Setter Property="Margin" Value="0,4,0,14"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- > blockquotes -->
+            <Style TargetType="Section">
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="Blockquote">
+                        <Setter Property="Background" Value="{StaticResource MdQuoteBackground}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource MdQuoteBar}"/>
+                        <Setter Property="BorderThickness" Value="4,0,0,0"/>
+                        <Setter Property="Padding" Value="12,8,12,0"/>
+                        <Setter Property="Margin" Value="0,4,0,14"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdTextMuted}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- - lists / 1. lists -->
+            <Style TargetType="List">
+                <Setter Property="Margin" Value="0,0,0,10"/>
+                <Setter Property="Padding" Value="26,0,0,0"/>
+                <Setter Property="MarkerOffset" Value="8"/>
+            </Style>
+
+            <!-- `inline code` -->
+            <Style TargetType="Run">
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="CodeSpan">
+                        <Setter Property="FontFamily" Value="{StaticResource MdCodeFont}"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdCodeSpanText}"/>
+                        <Setter Property="Background" Value="{StaticResource MdCodeSpanBack}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style TargetType="Span">
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="CodeSpan">
+                        <Setter Property="FontFamily" Value="{StaticResource MdCodeFont}"/>
+                        <Setter Property="Foreground" Value="{StaticResource MdCodeSpanText}"/>
+                        <Setter Property="Background" Value="{StaticResource MdCodeSpanBack}"/>
+                    </Trigger>
+                    <!-- ~~done~~ fades out, handy for finished tasks -->
+                    <Trigger Property="Tag" Value="Strikethrough">
+                        <Setter Property="Foreground" Value="{StaticResource MdTextMuted}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- **bold** gets a highlighter so key words jump out -->
+            <Style TargetType="Bold">
+                <Setter Property="Background" Value="{StaticResource MdHighlight}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+
+            <!-- links: coloured, underlined only on hover -->
+            <Style TargetType="Hyperlink">
+                <Setter Property="Foreground" Value="{StaticResource MdLink}"/>
+                <Setter Property="TextDecorations" Value="None"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="TextDecorations" Value="Underline"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="Image">
+                <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="imageright">
+                        <Setter Property="Margin" Value="20,0,0,0"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- tables (WPF has no border-collapse, so 0.5 on table + cells looks like 1px) -->
+            <Style TargetType="Table">
+                <Setter Property="CellSpacing" Value="0"/>
+                <Setter Property="BorderThickness" Value="0.5"/>
+                <Setter Property="BorderBrush" Value="{StaticResource MdTableBorder}"/>
+                <Setter Property="Margin" Value="0,4,0,14"/>
+            </Style>
+            <Style TargetType="TableRowGroup">
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="TableHeader">
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Background" Value="{StaticResource MdTableHeader}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style TargetType="TableCell">
+                <Setter Property="BorderThickness" Value="0.5"/>
+                <Setter Property="BorderBrush" Value="{StaticResource MdTableBorder}"/>
+                <Setter Property="Padding" Value="8,4"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TableRow}}, Path=Tag}"
+                                 Value="EvenTableRow">
+                        <Setter Property="Background" Value="{StaticResource MdTableEvenRow}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- horizontal rules (three dashes, stars or underscores) -->
+            <Style TargetType="BlockUIContainer">
+                <Setter Property="Margin" Value="0,10"/>
+            </Style>
+            <Style TargetType="Separator">
+                <Setter Property="Background" Value="{StaticResource MdRule}"/>
+                <Setter Property="Height" Value="2"/>
+            </Style>
+
+        </Style.Resources>
+    </Style>
+</ResourceDictionary>
