@@ -3,6 +3,7 @@ using System.Data;
 using System.Windows;
 using ADHD_Note_Taking_App.Core;
 using ADHD_Note_Taking_App.Modules.FileHandling;
+using ADHD_Note_Taking_App.Modules.Navigation;
 using ADHD_Note_Taking_App.Modules.Notes;
 using ADHD_Note_Taking_App.Views;
 
@@ -23,6 +24,7 @@ public partial class App : PrismApplication
     {
         moduleCatalog.AddModule<FileHandlingModule>();
         moduleCatalog.AddModule<NotesModule>();
+        moduleCatalog.AddModule<NavigationModule>();
     }
 
     protected override Window CreateShell()
@@ -36,5 +38,7 @@ public partial class App : PrismApplication
         base.OnInitialized();
         Container.Resolve<IRegionManager>()
             .RequestNavigate( RegionNames.MainRegion, "NotesEditorView" );
+        Container.Resolve<IRegionManager>()
+            .RequestNavigate( RegionNames.NavigationRegion, "NavigationView" );
     }
 }

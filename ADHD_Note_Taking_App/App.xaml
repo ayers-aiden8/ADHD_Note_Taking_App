@@ -5,5 +5,11 @@
     xmlns:local="clr-namespace:ADHD_Note_Taking_App"
     xmlns:prism="http://prismlibrary.com/">
     <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ADHD_Note_Taking_App.Core;component/Styles/HamburgerMenu.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ADHD_Note_Taking_App.Core;component/Styles/MarkdownDocument.xaml"/>
+            </ResourceDictionary.MergedDictionaries>           
+        </ResourceDictionary>
     </Application.Resources>
 </prism:PrismApplication>

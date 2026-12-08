@@ -1,4 +1,5 @@
 using System.Windows.Media;
+using ADHD_Note_Taking_App.Modules.Notes.Views;
 using ICSharpCode.AvalonEdit.Highlighting;
 
 namespace ADHD_Note_Taking_App.Modules.Notes;

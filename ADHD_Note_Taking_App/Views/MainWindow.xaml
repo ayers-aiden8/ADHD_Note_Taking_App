@@ -9,7 +9,11 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="1080" Width="1920"
         Background="#191919"
-        WindowState="Maximized">
+        WindowState="Maximized"
+        prism:ViewModelLocator.AutoWireViewModel="True">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+    </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
@@ -17,8 +21,19 @@
         </Grid.ColumnDefinitions>
         <ContentControl 
             prism:RegionManager.RegionName="{x:Static core:RegionNames.NavigationRegion}"
-            Visibility="Collapsed"/>
-        <ContentControl Grid.Column="1" 
-            prism:RegionManager.RegionName="{x:Static core:RegionNames.MainRegion}"/>
+            Visibility="{Binding NavOpen, Converter={StaticResource BoolToVisConverter}}"/>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <ToggleButton Grid.Row="0" HorizontalAlignment="Left"
+                          Style="{StaticResource HamburgerButtonStyle}"
+                          Margin="7, 10, 0, 0"
+                          IsChecked="{Binding NavOpen}"/>
+            <ContentControl Grid.Row="1"
+                            prism:RegionManager.RegionName="{x:Static core:RegionNames.MainRegion}"/>    
+        </Grid>
+        
     </Grid>
 </Window>

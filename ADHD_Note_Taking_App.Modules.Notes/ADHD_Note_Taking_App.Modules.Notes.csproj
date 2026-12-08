@@ -8,9 +8,18 @@
     <ItemGroup>
       <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
       <PackageReference Include="MdXaml" Version="2.0.0-pre202603081301" />
+      <PackageReference Include="MdXaml.SyntaxHigh" Version="2.0.0-pre202603081301" />
       <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
+        <PackageReference Include="MdXaml.SyntaxHigh" Version="2.0.0-pre202603081301" />
     </ItemGroup>
     <ItemGroup>
       <ProjectReference Include="..\ADHD_Note_Taking_App.Core\ADHD_Note_Taking_App.Core.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+      <Page Update="Views\NotesEditorView.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
     </ItemGroup>
 </Project>

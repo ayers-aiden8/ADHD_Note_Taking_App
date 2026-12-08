@@ -1,6 +1,6 @@
 ﻿using ICSharpCode.AvalonEdit.Document;
 
-namespace ADHD_Note_Taking_App.Modules.Notes;
+namespace ADHD_Note_Taking_App.Modules.Notes.ViewModels;
 
 public class NotesEditorViewModel : BindableBase
 {
